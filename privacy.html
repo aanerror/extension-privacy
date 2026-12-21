@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T4B.SupportAssistant — Privacy & Security</title>
+  <meta name="description" content="Privacy Policy and Security Practices for the T4B.SupportAssistant Chrome extension." />
+  <meta name="theme-color" content="#0b5cff" />
+  <style>
+    :root {
+      --bg: #0b1020; --card: #0f1733; --muted: #8aa0ffcc; --text: #eaf0ff;
+      --accent: #0b5cff; --accent-2: #54d6ff; --ok: #36d399; --warn: #f5a524; --bad: #ef4444;
+      --shadow: 0 10px 30px rgba(11,92,255,0.15), 0 4px 16px rgba(0,0,0,0.3);
+      --radius: 16px; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -20%, rgba(84,214,255,0.12), transparent 60%),
+                  radial-gradient(1000px 600px at 110% 10%, rgba(11,92,255,0.15), transparent 55%),
+                  linear-gradient(180deg, rgba(11,16,32,0.98), rgba(11,16,32,0.98)), var(--bg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1050px; margin: 0 auto; padding: 32px 20px 80px; }
+    .hero { background: linear-gradient(180deg, rgba(11,92,255,0.14), rgba(84,214,255,0.10)), var(--card);
+            border-radius: 24px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+             background: linear-gradient(90deg, rgba(84,214,255,0.16), rgba(11,92,255,0.16));
+             border: 1px solid rgba(84,214,255,0.35); padding: 6px 12px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin: 6px 0 10px; }
+    .sub { color: var(--muted); max-width: 64ch; }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.08); padding: 22px; margin-bottom: 20px; }
+    h2 { font-size: 20px; margin-top: 0; }
+    code.inline { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; font-family: var(--mono); font-size: 0.95em; }
+    ul { padding-left: 18px; }
+    .footer { margin-top: 28px; display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    .btn-top { position: fixed; right: 20px; bottom: 20px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(84,214,255,0.35); background: rgba(11,92,255,0.2); color: #fff; backdrop-filter: blur(6px); cursor: pointer; box-shadow: var(--shadow); text-decoration: none; }
+    .btn-top:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body id="top">
+  <div class="container">
+    <section class="hero">
+      <span class="badge">No data collection</span>
+      <h1>T4B.SupportAssistant — Privacy &amp; Security</h1>
+      <p class="sub">T4B.SupportAssistant is an internal tool of Tools for Brokers for its support engineers. The extension collects no analytics, shows no ads and sends nothing to Tools for Brokers or any third party. It acts only when the user clicks one of its actions, and communicates only with the SupportAssistant desktop application running on the user's own computer.</p>
+    </section>
+
+    <div class="card">
+      <h2>What data the extension handles</h2>
+      <ul>
+        <li><strong>Credentials from Passwork entries</strong> (login, password and website URL). When the user picks an extension action on an entry in the company Passwork, the extension obtains these values through Passwork's own copy menu, uses them only to perform that action, and does not store them.</li>
+        <li><strong>Passwork entry ID</strong>, sent to the local desktop application to start an RDP session. The application, not the extension, fetches the credentials and saves them to Windows Credential Manager.</li>
+        <li><strong>Selected text or a link</strong>, sent to the local desktop application only when the user chooses “Search in SupportAssistant” in the context menu.</li>
+        <li><strong>Extension settings</strong> (local application port, logging switch, autofill switch), stored in <code class="inline">chrome.storage.local</code> on the user's device.</li>
+      </ul>
+      <p>The extension does not collect browsing history, page content of other sites, personal information or usage statistics.</p>
+    </div>
+
+    <div class="card">
+      <h2>Where data goes</h2>
+      <ul>
+        <li><code class="inline">http://127.0.0.1/*</code> — the SupportAssistant desktop application on the user's own computer. This is the only network destination of the extension.</li>
+        <li><strong>The company Passwork instance</strong> — the corporate password manager, where the extension's content scripts add icons and menu items. The extension does not call the Passwork API itself.</li>
+        <li>The website from a Passwork entry — only the tab the extension opens for the autofill action, where it fills in the login form. The form is not submitted automatically.</li>
+      </ul>
+      <p>No data is sold, shared with or transferred to third parties.</p>
+    </div>
+
+    <div class="card">
+      <h2>Permissions and why they are needed</h2>
+      <ul>
+        <li><code class="inline">storage</code> — saves the extension settings listed above.</li>
+        <li><code class="inline">tabs</code> — opens the website from a Passwork entry in a new tab and waits until it has loaded.</li>
+        <li><code class="inline">activeTab</code> — temporary access to the current tab when the user uses the context menu.</li>
+        <li><code class="inline">scripting</code> — injects the bundled fill-in function into the tab opened for the autofill action.</li>
+        <li><code class="inline">contextMenus</code> — adds “Search in SupportAssistant” for selected text and links.</li>
+        <li><code class="inline">alarms</code> — keeps the background worker checking the local application for autofill tasks started from its search window.</li>
+        <li><code class="inline">clipboardRead</code> / <code class="inline">clipboardWrite</code> — reads an entry's data copied through Passwork's copy menu, then restores the previous clipboard content so that a password does not remain in the clipboard.</li>
+        <li><code class="inline">&lt;all_urls&gt;</code> host permission — the login page to fill in is the URL stored in the Passwork entry and can be any site, so it cannot be listed in advance. The fill-in function is injected only into the tab the extension opened for that action.</li>
+        <li>Company Passwork and <code class="inline">http://127.0.0.1/*</code> host permissions — the corporate Passwork instance and the local desktop application, as described above.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Security</h2>
+      <ul>
+        <li>No analytics, tracking or ads.</li>
+        <li>No remote code: all scripts are bundled in the extension package.</li>
+        <li>Credentials are kept only in memory for the duration of the action and are not written to extension storage.</li>
+        <li>The desktop application accepts requests only from the local computer and rejects requests made by web pages.</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <div>© 2026 Tools for Brokers</div>
+      <div>Last updated: 2026‑12‑21</div>
+    </div>
+  </div>
+  <a class="btn-top" href="#top" aria-label="Back to top">↑</a>
+</body>
+</html>
