@@ -51,7 +51,7 @@
       <h2>What data the extension handles</h2>
       <ul>
         <li><strong>Credentials from Passwork entries</strong> (login, password and website URL). When the user picks an extension action on an entry in the company Passwork, the extension obtains these values through Passwork's own copy menu, uses them only to perform that action, and does not store them.</li>
-        <li><strong>Passwork entry ID</strong>, sent to the local desktop application to start an RDP session. The application, not the extension, fetches the credentials and saves them to Windows Credential Manager.</li>
+        <li><strong>Passwork entry ID</strong>, sent to the local desktop application to start an RDP session or to open its maintenance form. The application, not the extension, reads the entry from Passwork; for RDP it saves the credentials to Windows Credential Manager.</li>
         <li><strong>Selected text or a link</strong>, sent to the local desktop application only when the user chooses “Search in SupportAssistant” in the context menu.</li>
         <li><strong>Extension settings</strong> (local application port, logging switch, autofill switch), stored in <code class="inline">chrome.storage.local</code> on the user's device.</li>
       </ul>
